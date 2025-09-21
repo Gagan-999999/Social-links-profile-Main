@@ -1,0 +1,233 @@
+:root {
+  /* ## Colors */
+  --Green: hsl(75, 94%, 57%);
+  --White: hsl(0, 0%, 100%);
+  --light-black: hsl(0, 0%, 20%);
+  --medium-black: hsl(0, 0%, 12%);
+  --almost-black: hsl(0, 0%, 8%);
+
+  /* font */
+  --Inter-font: "Inter", sans-serif;
+  --fw-400: 400;
+  --fw-600: 600;
+  --fw-700: 700;
+
+  /* space-tokens */
+  --space-05: 0.5rem;
+  --space-07: 0.7rem;
+  --space-1: 1rem;
+  --space-15: 1.5rem;
+  --space-2: 2rem;
+}
+/* Box sizing rules */
+/* Prevent font size inflation */
+html {
+  box-sizing: border-box;
+  text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Remove list styles on ul, ol elements with a list role, which suggests default styling will be removed */
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+}
+
+/* Set core body defaults */
+body {
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* Remove default margins */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+* {
+  margin: 0;
+}
+
+/* Set shorter line heights on headings and interactive elements */
+h1,
+h2,
+h3,
+h4,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* Balance text wrapping on headings */
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+/* A elements that don't have a class get default styles */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+  color: currentColor;
+}
+
+/* Make images easier to work with */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Inherit fonts for inputs and buttons */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Make sure textareas without a rows attribute are not tiny */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* Anything that has been anchored to should have extra scroll margin */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* Smooth scroll */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+/* --------------------- layout and components --------------------- */
+html {
+  font-size: 62.5%;
+}
+body {
+  min-height: 100vh;
+  font-family: var(--Inter-font);
+  font-weight: var(--fw-400);
+  color: var(--White);
+  font-size: clamp(1.4rem, 3.73vw, 1.6rem);
+  background-color: var(--almost-black);
+  padding-inline: var(--space-2);
+}
+.main {
+  width: clamp(25rem, 100%, 38rem);
+  min-width: 25rem;
+}
+.card {
+  background-color: var(--medium-black);
+  border-radius: var(--space-1);
+  padding: clamp(var(--space-2), 6.66vw, 4rem);
+  gap: var(--space-2);
+  text-align: center;
+}
+.card-image-container {
+  border-radius: 50%;
+  overflow: hidden;
+  width: 9rem;
+}
+.card__image {
+  transition: all 300ms ease;
+}
+.card__image:hover {
+  transform: scale(1.05);
+}
+.card__image:hover {
+  transform: scale(1.1);
+}
+.card__name {
+  font-size: 1.75em;
+  padding-block-end: var(--space-07);
+}
+.card__location {
+  color: var(--Green);
+}
+.card__links {
+  list-style: none;
+  padding-inline-start: 0;
+  width: 100%;
+  gap: var(--space-15);
+}
+.card__link {
+  display: block;
+  border-radius: var(--space-05);
+  background-color: var(--light-black);
+  text-decoration: none;
+  color: var(--White);
+  padding-block: var(--space-1);
+  font-size: 0.9em;
+  font-weight: var(--fw-700);
+  position: relative;
+  overflow: hidden;
+  transition: all 300ms ease;
+}
+.card__link:focus-visible {
+  outline: 0.1rem solid var(--Green);
+  outline-offset: 0.2rem;
+}
+/* card-effects */
+.card__link::after {
+  position: absolute;
+  content: "";
+  width: 0;
+  aspect-ratio: 3/2;
+  opacity: 0;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--Green);
+  transition: all 450ms ease;
+  z-index: -1;
+}
+.card__link:hover:after {
+  opacity: 1;
+  width: 40rem;
+}
+.card__link:hover {
+  color: var(--light-black);
+  transform: scale(0.98);
+}
+.card__link:active {
+  transform: scale(0.95);
+}
+/* some important utilities */
+.flex {
+  display: flex;
+}
+.flex-clmn {
+  flex-direction: column;
+}
+.flex-al-cntr {
+  align-items: center;
+}
+.flex-js-cntr {
+  justify-content: center;
+}
+.fw-600 {
+  font-weight: var(--fw-600);
+}
